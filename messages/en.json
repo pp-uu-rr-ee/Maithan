@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "title": "MAITHAN – Thai massage, Bratislava – Ružinov",
+    "description": "A small Thai massage studio in Ružinov. Traditional Thai massage by therapists straight from Thailand."
+  },
+  "nav": {
+    "about": "About",
+    "services": "Services",
+    "reviews": "Reviews",
+    "contact": "Contact",
+    "call": "Call",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language",
+    "home": "MAITHAN – home",
+    "main": "Main menu"
+  },
+  "common": {
+    "book": "Book an appointment"
+  },
+  "hero": {
+    "label": "Thai massage · Bratislava – Ružinov",
+    "tagline": "A moment of peace in the middle of the city",
+    "text": "Traditional Thai massage from therapists straight from Thailand — with warm hands and the scent of coconut oil and frangipani.",
+    "callLabel": "Call",
+    "photoAlt": "Thai massage at the MAITHAN studio"
+  },
+  "about": {
+    "label": "About us",
+    "title": "A piece of Thailand on Trnavská cesta",
+    "text": "MAITHAN is a small Thai massage studio in Ružinov, run by therapists straight from Thailand. We never rush — every massage has its own time and ritual, from the welcome to a calm farewell. Our aim is that, for a while, you forget you are in the middle of Bratislava.",
+    "points": {
+      "therapists": {
+        "title": "Therapists",
+        "text": "straight from Thailand"
+      },
+      "parking": {
+        "title": "Parking",
+        "text": "our own, at the entrance"
+      },
+      "booking": {
+        "title": "Booking",
+        "text": "online, on this website"
+      },
+      "gifts": {
+        "title": "Gifts",
+        "text": "massage vouchers"
+      }
+    },
+    "photoAlt": "Candles and towels in the massage room"
+  },
+  "services": {
+    "label": "Services",
+    "title": "Massages for your mood",
+    "items": {
+      "traditional": {
+        "name": "Traditional Thai massage",
+        "text": "Classic stretching and pressure points in the old Thai technique — to relax the whole body."
+      },
+      "royal": {
+        "name": "Royal massage",
+        "text": "A slower, gentler version of the traditional massage — originally kept for the Thai royal family."
+      },
+      "aroma": {
+        "name": "Aromatherapy massage",
+        "text": "A massage with warm coconut oil and essential oils for deep relaxation of the senses."
+      },
+      "herbal": {
+        "name": "Herbal massage",
+        "text": "Warm herbal compresses placed on the body — a traditional Thai method against tension and sore muscles."
+      },
+      "pregnancy": {
+        "name": "Pregnancy massage",
+        "text": "A gentle massage adapted to the needs of expectant mothers, in a safe position and at a calm pace."
+      },
+      "couples": {
+        "name": "Massage for couples",
+        "text": "A shared experience in one room — two massages side by side, at the same time."
+      }
+    }
+  },
+  "reviews": {
+    "label": "Reviews",
+    "title": "What our guests say",
+    "all": "All reviews",
+    "comingSoon": "Our first reviews are coming soon.",
+    "countLabel": "reviews"
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Come for a massage",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "hours": "Opening hours",
+    "hoursValue": "Mon closed · Tue–Sun 10:00–22:00",
+    "showMap": "Show map",
+    "mapNote": "The map loads only after you click.",
+    "openInMaps": "Open in Maps",
+    "mapTitle": "Map – MAITHAN, Trnavská cesta 106",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "contact": "Email or phone",
+      "contactPlaceholder": "So we can reply to you",
+      "message": "Message",
+      "messagePlaceholder": "Tell us which massage you would like…",
+      "send": "Send message",
+      "sending": "Sending…",
+      "required": "Please fill in this field.",
+      "success": "Thank you, we have your message.",
+      "error": "Sorry, your message was not sent. Please try again or call <phone>+421 951 929 309</phone>.",
+      "privacy": "We use your details only to reply to this message.",
+      "sendAnother": "Send another message",
+      "successText": "We will get back to you soon."
+    },
+    "intro": "You will find us on Trnavská cesta in Ružinov. Call us, write to us, or book a time straight away.",
+    "parking": "Our own parking at the entrance",
+    "directions": "Directions",
+    "monday": "Monday",
+    "tueSun": "Tuesday – Sunday",
+    "closed": "Closed",
+    "open": "10:00 – 22:00",
+    "formTitle": "Write to us",
+    "formIntro": "We will reply by email or phone."
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  },
+  "book": {
+    "title": "Booking",
+    "soon": "Online booking is on its way. For now, please call us.",
+    "back": "Back to home"
+  },
+  "notFound": {
+    "text": "We could not find this page.",
+    "back": "Back to home"
+  }
+}

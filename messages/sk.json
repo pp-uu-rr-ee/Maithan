@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "title": "MAITHAN – thajské masáže, Bratislava – Ružinov",
+    "description": "Malé thajské masážne štúdio v Ružinove. Tradičné thajské masáže od masérok priamo z Thajska."
+  },
+  "nav": {
+    "about": "O nás",
+    "services": "Služby",
+    "reviews": "Recenzie",
+    "contact": "Kontakt",
+    "call": "Zavolať",
+    "menu": "Menu",
+    "close": "Zavrieť",
+    "language": "Jazyk",
+    "home": "MAITHAN – domov",
+    "main": "Hlavné menu"
+  },
+  "common": {
+    "book": "Rezervovať termín",
+    "phone": "+421 951 929 309",
+    "phoneHref": "+421951929309",
+    "email": "kontakt@maithan.sk",
+    "address": "Trnavská cesta 106, 821 01 Bratislava – Ružinov"
+  },
+  "hero": {
+    "label": "Thajské masáže · Bratislava – Ružinov",
+    "title": "MAITHAN",
+    "tagline": "Chvíľa pokoja uprostred mesta",
+    "text": "Tradičné thajské masáže od masérok priamo z Thajska — vo vyhriatych rukách, s vôňou kokosového oleja a frangipani.",
+    "callLabel": "Zavolať",
+    "photoAlt": "Thajská masáž v štúdiu MAITHAN"
+  },
+  "about": {
+    "label": "O nás",
+    "title": "Kúsok Thajska na Trnavskej ceste",
+    "text": "MAITHAN je malé thajské masážne štúdio v Ružinove, ktoré vedú masérky priamo z Thajska. Neponáhľame sa — každá masáž má svoj čas aj rituál, od privítania po pokojný odchod. Naším cieľom je, aby ste u nás na chvíľu zabudli, že ste v strede Bratislavy.",
+    "points": {
+      "therapists": {
+        "title": "Masérky",
+        "text": "priamo z Thajska"
+      },
+      "parking": {
+        "title": "Parkovanie",
+        "text": "vlastné, pri vchode"
+      },
+      "booking": {
+        "title": "Rezervácia",
+        "text": "online na tejto stránke"
+      },
+      "gifts": {
+        "title": "Darčeky",
+        "text": "poukazy na masáže"
+      }
+    },
+    "photoAlt": "Sviečky a uteráky v masážnej miestnosti"
+  },
+  "services": {
+    "label": "Služby",
+    "title": "Masáže podľa vašej nálady",
+    "minutes": "min",
+    "items": {
+      "traditional": {
+        "name": "Tradičná thajská masáž",
+        "text": "Klasické naťahovanie a tlakové body podľa starej thajskej techniky — pre uvoľnenie celého tela.",
+        "lengths": "60 / 90 MIN"
+      },
+      "royal": {
+        "name": "Kráľovská masáž",
+        "text": "Pomalšia, jemnejšia verzia tradičnej masáže — pôvodne vyhradená thajskej kráľovskej rodine.",
+        "lengths": "90 MIN"
+      },
+      "aroma": {
+        "name": "Aromaterapeutická masáž",
+        "text": "Masáž s teplým kokosovým olejom a esenciálnymi vôňami pre hlboké uvoľnenie zmyslov.",
+        "lengths": "60 / 90 MIN"
+      },
+      "herbal": {
+        "name": "Bylinková masáž",
+        "text": "Teplé bylinkové obklady prikladané na telo — tradičná thajská metóda proti napätiu a bolesti svalov.",
+        "lengths": "75 MIN"
+      },
+      "pregnancy": {
+        "name": "Tehotenská masáž",
+        "text": "Šetrná masáž prispôsobená potrebám nastávajúcich mamičiek, v bezpečnej polohe a tempe.",
+        "lengths": "60 MIN"
+      },
+      "couples": {
+        "name": "Masáž pre páry",
+        "text": "Spoločný zážitok v jednej miestnosti — dve masáže vedľa seba v rovnakom čase.",
+        "lengths": "60 / 90 MIN"
+      }
+    }
+  },
+  "reviews": {
+    "label": "Recenzie",
+    "title": "Čo hovoria naši klienti",
+    "all": "Všetky recenzie",
+    "comingSoon": "Naše prvé recenzie pribudnú čoskoro.",
+    "countLabel": "recenzií"
+  },
+  "contact": {
+    "label": "Kontakt",
+    "title": "Príďte na masáž",
+    "address": "Adresa",
+    "phone": "Telefón",
+    "email": "E-mail",
+    "hours": "Otváracie hodiny",
+    "hoursValue": "Po zatvorené · Ut–Ne 10:00–22:00",
+    "showMap": "Zobraziť mapu",
+    "mapNote": "Mapa sa načíta až po kliknutí.",
+    "openInMaps": "Otvoriť v Mapách",
+    "mapTitle": "Mapa – MAITHAN, Trnavská cesta 106",
+    "form": {
+      "name": "Meno",
+      "namePlaceholder": "Vaše meno",
+      "contact": "E-mail alebo telefón",
+      "contactPlaceholder": "Aby sme vám mohli odpovedať",
+      "message": "Správa",
+      "messagePlaceholder": "Napíšte nám, na akú masáž máte chuť…",
+      "send": "Odoslať správu",
+      "sending": "Odosielam…",
+      "required": "Vyplňte toto pole.",
+      "success": "Ďakujeme, vašu správu sme dostali.",
+      "error": "Ľutujeme, správu sa nepodarilo odoslať. Skúste to znova alebo nám zavolajte na <phone>+421 951 929 309</phone>.",
+      "privacy": "Vaše údaje použijeme len na odpoveď na túto správu.",
+      "sendAnother": "Poslať ďalšiu správu",
+      "successText": "Ozveme sa vám čo najskôr."
+    },
+    "intro": "Nájdete nás na Trnavskej ceste v Ružinove. Zavolajte nám, napíšte alebo si rovno rezervujte termín.",
+    "parking": "Vlastné parkovanie pri vchode",
+    "directions": "Navigovať",
+    "monday": "Pondelok",
+    "tueSun": "Utorok – Nedeľa",
+    "closed": "Zatvorené",
+    "open": "10:00 – 22:00",
+    "formTitle": "Napíšte nám",
+    "formIntro": "Odpovieme vám e-mailom alebo telefonicky."
+  },
+  "footer": {
+    "rights": "Všetky práva vyhradené."
+  },
+  "book": {
+    "title": "Rezervácia",
+    "soon": "Online rezervácia sa pripravuje. Zatiaľ nám, prosím, zavolajte.",
+    "back": "Späť na úvod"
+  },
+  "notFound": {
+    "text": "Túto stránku sa nám nepodarilo nájsť.",
+    "back": "Späť na úvod"
+  }
+}

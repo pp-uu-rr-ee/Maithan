@@ -1,26 +1,136 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-night: #050505;
+  --color-soft: #0f0f0f;
+  --color-forest: #0f3e2e;
+  --color-deep: #0a2921;
+  --color-line: #215040;
+  --color-gold: #caa229;
+  --color-gold-light: #e6c65c;
+  --color-cream: #f7f3e8;
+  --color-warm: #b5b0a3;
+  --color-error: #ff9b8f;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-gelasio), Georgia, serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-night);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 3px;
+}
+
+@layer components {
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 500;
+}
+
+.h-section {
+  font-family: var(--font-serif);
+  color: var(--color-cream);
+  font-size: 28px;
+  line-height: 1.2;
+}
+@media (min-width: 768px) {
+  .eyebrow {
+    letter-spacing: 0.22em;
+  }
+  .h-section {
+    font-size: 36px;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.4rem;
+  border-radius: 9999px;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.btn-gold {
+  background: var(--color-gold);
+  color: #000;
+}
+.btn-gold:hover {
+  background: var(--color-gold-light);
+}
+.btn-outline {
+  border: 1px solid var(--color-gold);
+  color: #fff;
+}
+.btn-outline:hover {
+  background: rgb(202 162 41 / 0.12);
+}
+.btn-call {
+  background: var(--color-forest);
+  color: var(--color-cream);
+  font-weight: 600;
+}
+.btn-call:hover {
+  background: var(--color-line);
+}
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.menu-in {
+  animation: menu-in 0.18s ease-out;
+}
+
+/* Faint grid of thin green lines behind the map placeholder, fading towards the edges */
+.map-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(33 80 64 / 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(33 80 64 / 0.22) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center;
+  mask-image: radial-gradient(ellipse at center, #000 40%, transparent 85%);
+  pointer-events: none;
+}
+.map-grid > * {
+  position: relative;
 }
