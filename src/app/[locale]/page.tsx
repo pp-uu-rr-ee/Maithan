@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
+import { ActionBar } from "@/components/ActionBar";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
@@ -22,6 +23,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <Contact />
       </main>
       <Footer />
+      <ActionBar />
     </>
   );
 }

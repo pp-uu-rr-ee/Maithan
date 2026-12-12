@@ -57,12 +57,6 @@ export const StarIcon = (p: P) => (
     <path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8Z" />
   </svg>
 );
-export const AlertIcon = (p: P) => (
-  <svg {...base} width={16} height={16} {...p}>
-    <circle cx="12" cy="12" r="9" />
-    <path d="M12 7.5v5M12 16v.01" />
-  </svg>
-);
 
 export const PersonIcon = (p: P) => (
   <svg {...base} {...p}>

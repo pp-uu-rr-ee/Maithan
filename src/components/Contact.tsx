@@ -1,15 +1,12 @@
-import { useLocale, useTranslations } from "next-intl";
-import { bookingUrl } from "@/lib/booking";
+import { useTranslations } from "next-intl";
 import { mapsUrl } from "@/lib/place";
-import { ContactForm } from "./ContactForm";
 import { MapEmbed } from "./MapEmbed";
-import { ArrowIcon } from "./icons";
+import { MailIcon, PhoneIcon } from "./icons";
 import { SectionHead } from "./SectionHead";
 
 export function Contact() {
   const t = useTranslations("contact");
   const c = useTranslations("common");
-  const locale = useLocale();
 
   const link = "underline decoration-rule decoration-1 underline-offset-[6px] transition-colors hover:decoration-gold-ink";
   const label = "text-[12px] font-bold uppercase tracking-[0.2em] text-gold-ink";
@@ -56,14 +53,19 @@ export function Contact() {
             </div>
           </dl>
 
-          <a href={bookingUrl(locale)} className="btn btn-primary mt-12 !min-h-[52px] !px-7">
-            {c("book")} <ArrowIcon width={18} height={18} />
-          </a>
+          <div className="mt-12 flex flex-wrap gap-3">
+            <a href={`tel:${c("phoneHref")}`} className="btn btn-primary !min-h-[52px] !px-7">
+              <PhoneIcon width={18} height={18} /> {c("call")}
+            </a>
+            <a href={`mailto:${c("email")}`} className="btn btn-outline !min-h-[52px] !px-7">
+              <MailIcon width={18} height={18} /> {c("emailLabel")}
+            </a>
+          </div>
         </div>
 
-        <div className="overflow-hidden border border-rule bg-paper text-ink shadow-[0_30px_60px_-40px_rgba(13,42,34,0.5)] lg:col-span-7">
+        {/* map fills the column; visitors reach the shop by the phone and e-mail links on the left */}
+        <div className="flex flex-col overflow-hidden border border-rule bg-paper text-ink shadow-[0_30px_60px_-40px_rgba(13,42,34,0.5)] lg:col-span-7">
           <MapEmbed />
-          <ContactForm />
         </div>
       </div>
     </section>

@@ -19,6 +19,10 @@
   },
   "common": {
     "book": "Rezervovať termín",
+    "call": "Zavolať",
+    "emailLabel": "E-mail",
+    "bookShort": "Rezervovať",
+    "quickContact": "Rýchly kontakt",
     "phone": "+421 951 929 309",
     "phoneHref": "+421951929309",
     "email": "kontakt@maithan.sk",
@@ -111,31 +115,13 @@
     "mapNote": "Mapa sa načíta až po kliknutí.",
     "openInMaps": "Otvoriť v Mapách",
     "mapTitle": "Mapa – MAITHAN, Trnavská cesta 106",
-    "form": {
-      "name": "Meno",
-      "namePlaceholder": "Vaše meno",
-      "contact": "E-mail alebo telefón",
-      "contactPlaceholder": "Aby sme vám mohli odpovedať",
-      "message": "Správa",
-      "messagePlaceholder": "Napíšte nám, na akú masáž máte chuť…",
-      "send": "Odoslať správu",
-      "sending": "Odosielam…",
-      "required": "Vyplňte toto pole.",
-      "success": "Ďakujeme, vašu správu sme dostali.",
-      "error": "Ľutujeme, správu sa nepodarilo odoslať. Skúste to znova alebo nám zavolajte na <phone>+421 951 929 309</phone>.",
-      "privacy": "Vaše údaje použijeme len na odpoveď na túto správu.",
-      "sendAnother": "Poslať ďalšiu správu",
-      "successText": "Ozveme sa vám čo najskôr."
-    },
     "intro": "Nájdete nás na Trnavskej ceste v Ružinove. Zavolajte nám, napíšte alebo si rovno rezervujte termín.",
     "parking": "Vlastné parkovanie pri vchode",
     "directions": "Navigovať",
     "monday": "Pondelok",
     "tueSun": "Utorok – Nedeľa",
     "closed": "Zatvorené",
-    "open": "10:00 – 22:00",
-    "formTitle": "Napíšte nám",
-    "formIntro": "Odpovieme vám e-mailom alebo telefonicky."
+    "open": "10:00 – 22:00"
   },
   "footer": {
     "rights": "Všetky práva vyhradené."

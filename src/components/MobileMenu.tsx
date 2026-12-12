@@ -9,7 +9,7 @@ import { navLinks } from "@/lib/nav";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { Logo } from "./Logo";
 import { useActiveSection } from "./useActiveSection";
-import { ArrowIcon, CloseIcon, MenuIcon, PhoneIcon } from "./icons";
+import { ArrowIcon, CloseIcon, MailIcon, MenuIcon, PhoneIcon } from "./icons";
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -20,11 +20,19 @@ export function MobileMenu() {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const returnFocus = useRef(false);
 
   const close = useCallback(() => {
+    returnFocus.current = true;
     setOpen(false);
-    triggerRef.current?.focus();
   }, []);
+
+  // Focus the Menu button again once the menu is gone (the header, and this button, are hidden while it is open).
+  useEffect(() => {
+    if (open || !returnFocus.current) return;
+    returnFocus.current = false;
+    triggerRef.current?.focus();
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -78,12 +86,15 @@ export function MobileMenu() {
         createPortal(
           <div
             ref={dialogRef}
+            id="mobile-menu"
             role="dialog"
             aria-modal="true"
             aria-label={t("menu")}
-            className="on-dark lattice menu-in fixed inset-0 z-[60] flex flex-col bg-night text-cream lg:hidden"
+            className="on-dark fixed inset-0 z-[60] flex flex-col text-cream lg:hidden"
           >
-            <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-night-line px-5 md:px-8">
+            {/* Top bar has no background of its own: the header shows through it (its contents are hidden in globals.css),
+                so the bar looks exactly the same before and after opening. Only the panel below drops down. */}
+            <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-transparent px-5 md:px-8">
               <Link href="/" aria-label={t("home")} onClick={() => setOpen(false)} className="text-cream">
                 <Logo />
               </Link>
@@ -99,13 +110,13 @@ export function MobileMenu() {
               </button>
             </div>
 
-            <div className="flex flex-1 flex-col overflow-y-auto px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:px-8">
+            <div className="menu-drop flex flex-1 flex-col overflow-y-auto bg-night/95 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur-md md:px-8">
               <nav aria-label={t("main")}>
                 <ol>
                   {navLinks.map((l, i) => {
                     const on = active === l.id;
                     return (
-                      <li key={l.key} className="border-b border-night-line">
+                      <li key={l.key} className="menu-item border-b border-night-line" style={{ "--i": i } as React.CSSProperties}>
                         <Link
                           href={`/#${l.id}`}
                           aria-current={on ? "location" : undefined}
@@ -121,9 +132,11 @@ export function MobileMenu() {
                 </ol>
               </nav>
 
-              <LanguageSwitch variant="menu" className="mt-8" />
+              <div className="menu-item mt-8" style={{ "--i": navLinks.length } as React.CSSProperties}>
+                <LanguageSwitch variant="menu" />
+              </div>
 
-              <div className="mt-auto grid gap-3 pt-8">
+              <div className="menu-item mt-auto grid gap-3 pt-8" style={{ "--i": navLinks.length + 1 } as React.CSSProperties}>
                 <a href={bookingUrl(locale)} onClick={() => setOpen(false)} className="btn btn-primary w-full !min-h-[52px]">
                   {c("book")} <ArrowIcon width={18} height={18} />
                 </a>
@@ -131,7 +144,12 @@ export function MobileMenu() {
                   <PhoneIcon width={16} height={16} />
                   {c("phone")}
                 </a>
+                <a href={`mailto:${c("email")}`} className="btn btn-outline w-full !min-h-[52px] !normal-case !tracking-[0.04em]">
+                  <MailIcon width={16} height={16} />
+                  {c("email")}
+                </a>
               </div>
+
             </div>
           </div>,
           document.body,

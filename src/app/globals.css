@@ -176,18 +176,87 @@ body {
   top: 1rem;
 }
 
-@keyframes menu-in {
+/* Language dropdown: eases in from the button (decelerating), leaves faster (accelerating). */
+.dropdown {
+  transform-origin: top right;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.13s ease-in,
+    transform 0.13s ease-in,
+    visibility 0s linear 0.13s;
+}
+.dropdown[data-open="true"] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s;
+}
+.dropdown > li {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.1s ease-in,
+    transform 0.1s ease-in;
+}
+.dropdown[data-open="true"] > li {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.22s ease-out,
+    transform 0.22s ease-out;
+  transition-delay: calc(40ms + var(--i, 0) * 35ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dropdown,
+  .dropdown > li {
+    transition-delay: 0s !important;
+  }
+}
+
+/* While the mobile menu is open its own logo and Close button sit over the header, so hide the header's copies. */
+@media (max-width: 1023px) {
+  html:has(#mobile-menu) header > div {
+    visibility: hidden;
+  }
+}
+
+/* Mobile menu: the panel under the top bar unrolls downward, then its rows follow one by one from "About". */
+@keyframes menu-drop {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.menu-drop {
+  animation: menu-drop 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes menu-item-in {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-10px);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
-.menu-in {
-  animation: menu-in 0.22s ease-out;
+.menu-item {
+  animation: menu-item-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(60ms + var(--i, 0) * 45ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-item {
+    animation-delay: 0s !important;
+  }
 }
 
 @keyframes rise {

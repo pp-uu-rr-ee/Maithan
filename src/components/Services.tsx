@@ -31,13 +31,13 @@ export function Services() {
           {keys.map((k) => {
             const Icon = icons[k];
             return (
-              <li key={k} className="group relative flex flex-col border border-rule bg-paper px-7 pb-7 pt-9 text-center transition-shadow hover:shadow-[0_24px_48px_-28px_rgba(13,42,34,0.45)]">
+              <li key={k} className="group relative flex min-w-0 flex-col border border-rule bg-paper px-7 pb-7 pt-9 text-center transition-shadow hover:shadow-[0_24px_48px_-28px_rgba(13,42,34,0.45)]">
                 {/* gold line across the top of each card */}
                 <span aria-hidden className="absolute inset-x-7 top-0 h-[2px] bg-gold" />
                 <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-night text-gold ring-1 ring-gold/70 ring-offset-4 ring-offset-paper">
                   <Icon size={32} weight="light" aria-hidden />
                 </span>
-                <h3 className="display mt-6 text-[30px] leading-tight text-ink">{t(`items.${k}.name`)}</h3>
+                <h3 className="display mt-6 hyphens-auto text-[30px] leading-tight text-ink [overflow-wrap:anywhere]">{t(`items.${k}.name`)}</h3>
                 <p className="mt-3 flex-1 text-[15px] leading-relaxed text-ink-soft">{t(`items.${k}.text`)}</p>
                 {/* length only where the shop has confirmed it */}
                 {t.has(`items.${k}.lengths`) && (

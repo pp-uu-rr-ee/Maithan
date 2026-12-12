@@ -18,7 +18,11 @@
     "callShort": "Anrufen"
   },
   "common": {
-    "book": "Termin buchen"
+    "book": "Termin buchen",
+    "call": "Anrufen",
+    "emailLabel": "E-Mail",
+    "bookShort": "Buchen",
+    "quickContact": "Schnellkontakt"
   },
   "hero": {
     "label": "Thai-Massage · Bratislava – Ružinov",
@@ -99,31 +103,13 @@
     "mapNote": "Die Karte wird erst nach einem Klick geladen.",
     "openInMaps": "In Karten öffnen",
     "mapTitle": "Karte – MAITHAN, Trnavská cesta 106",
-    "form": {
-      "name": "Name",
-      "namePlaceholder": "Ihr Name",
-      "contact": "E-Mail oder Telefon",
-      "contactPlaceholder": "Damit wir Ihnen antworten können",
-      "message": "Nachricht",
-      "messagePlaceholder": "Schreiben Sie uns, auf welche Massage Sie Lust haben…",
-      "send": "Nachricht senden",
-      "sending": "Wird gesendet…",
-      "required": "Bitte füllen Sie dieses Feld aus.",
-      "success": "Vielen Dank, wir haben Ihre Nachricht erhalten.",
-      "error": "Leider wurde Ihre Nachricht nicht gesendet. Bitte versuchen Sie es erneut oder rufen Sie uns an: <phone>+421 951 929 309</phone>.",
-      "privacy": "Wir verwenden Ihre Angaben nur, um auf diese Nachricht zu antworten.",
-      "sendAnother": "Weitere Nachricht senden",
-      "successText": "Wir melden uns so bald wie möglich."
-    },
     "intro": "Sie finden uns an der Trnavská cesta in Ružinov. Rufen Sie uns an, schreiben Sie uns oder buchen Sie gleich einen Termin.",
     "parking": "Eigener Parkplatz am Eingang",
     "directions": "Route",
     "monday": "Montag",
     "tueSun": "Dienstag – Sonntag",
     "closed": "Geschlossen",
-    "open": "10:00 – 22:00",
-    "formTitle": "Schreiben Sie uns",
-    "formIntro": "Wir antworten Ihnen per E-Mail oder Telefon."
+    "open": "10:00 – 22:00"
   },
   "footer": {
     "rights": "Alle Rechte vorbehalten."

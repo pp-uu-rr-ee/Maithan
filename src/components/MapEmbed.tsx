@@ -12,8 +12,8 @@ export function MapEmbed() {
 
   if (loaded) {
     return (
-      <div className="relative h-[260px] bg-night-2">
-        <iframe title={t("mapTitle")} src={mapsEmbedUrl} className="h-full w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+      <div className="relative min-h-[360px] flex-1 bg-night-2">
+        <iframe title={t("mapTitle")} src={mapsEmbedUrl} className="absolute inset-0 h-full w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
         <a
           href={mapsUrl}
           target="_blank"
@@ -28,7 +28,7 @@ export function MapEmbed() {
 
   // Before the click: a placeholder, so no visitor data goes to Google (Q13).
   return (
-    <div className="on-dark dots flex min-h-[260px] flex-col items-center justify-center gap-4 bg-night-2 px-6 py-8 text-center">
+    <div className="on-dark dots flex min-h-[360px] flex-1 flex-col items-center justify-center gap-4 bg-night-2 px-6 py-8 text-center">
       <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold text-night">
         <PinIcon width={22} height={22} />
       </span>
