@@ -84,9 +84,8 @@
   "reviews": {
     "label": "Reviews",
     "title": "What our guests say",
-    "all": "All reviews",
-    "comingSoon": "Our first reviews are coming soon.",
-    "countLabel": "reviews"
+    "text": "You can read our guests' reviews on Google. If you have visited us, we would be glad if you left yours there too.",
+    "cta": "Reviews on Google"
   },
   "contact": {
     "label": "Contact",
@@ -128,11 +127,6 @@
   },
   "footer": {
     "rights": "All rights reserved."
-  },
-  "book": {
-    "title": "Booking",
-    "soon": "Online booking is on its way. For now, please call us.",
-    "back": "Back to home"
   },
   "notFound": {
     "text": "We could not find this page.",

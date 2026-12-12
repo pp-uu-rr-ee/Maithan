@@ -1,5 +1,5 @@
-import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { bookingUrl } from "@/lib/booking";
 import { mapsUrl } from "@/lib/place";
 import { ContactForm } from "./ContactForm";
 import { MapEmbed } from "./MapEmbed";
@@ -8,6 +8,7 @@ import { ArrowIcon } from "./icons";
 export function Contact() {
   const t = useTranslations("contact");
   const c = useTranslations("common");
+  const locale = useLocale();
 
   const link = "underline decoration-night-line decoration-1 underline-offset-[6px] transition-colors hover:decoration-gold";
 
@@ -54,9 +55,9 @@ export function Contact() {
             </div>
           </dl>
 
-          <Link href="/book" className="btn btn-primary mt-12 !min-h-[52px] !px-7">
+          <a href={bookingUrl(locale)} className="btn btn-primary mt-12 !min-h-[52px] !px-7">
             {c("book")} <ArrowIcon width={18} height={18} />
-          </Link>
+          </a>
         </div>
 
         <div className="overflow-hidden rounded-3xl bg-paper text-ink lg:col-span-7">

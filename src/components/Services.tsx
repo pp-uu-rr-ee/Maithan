@@ -1,5 +1,5 @@
-import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { bookingUrl } from "@/lib/booking";
 import { ArrowIcon } from "./icons";
 
 const keys = ["traditional", "royal", "aroma", "herbal", "pregnancy", "couples"] as const;
@@ -7,6 +7,7 @@ const keys = ["traditional", "royal", "aroma", "herbal", "pregnancy", "couples"]
 export function Services() {
   const t = useTranslations("services");
   const c = useTranslations("common");
+  const locale = useLocale();
 
   return (
     <section id="services" className="bg-shell py-24 md:py-32">
@@ -16,9 +17,9 @@ export function Services() {
             <p className="kicker">02 · {t("label")}</p>
             <h2 className="h2 mt-6 max-w-[640px] text-ink">{t("title")}</h2>
           </div>
-          <Link href="/book" className="btn btn-outline">
+          <a href={bookingUrl(locale)} className="btn btn-outline">
             {c("book")} <ArrowIcon width={16} height={16} />
-          </Link>
+          </a>
         </div>
 
         <ol className="mt-14 border-t border-ink">

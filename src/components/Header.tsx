@@ -1,4 +1,5 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { bookingUrl } from "@/lib/booking";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { Logo } from "./Logo";
@@ -9,6 +10,7 @@ import { ArrowIcon } from "./icons";
 export function Header() {
   const t = useTranslations("nav");
   const c = useTranslations("common");
+  const locale = useLocale();
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-rule/80 bg-sand/90 backdrop-blur-md">
@@ -22,9 +24,9 @@ export function Header() {
 
         <div className="flex items-center justify-self-end gap-2 lg:gap-4 xl:gap-6">
           <LanguageSwitch className="hidden lg:flex" />
-          <Link href="/book" className="btn btn-primary hidden !min-h-[44px] sm:inline-flex lg:!px-4 xl:!px-[1.4rem]">
+          <a href={bookingUrl(locale)} className="btn btn-primary hidden !min-h-[44px] sm:inline-flex lg:!px-4 xl:!px-[1.4rem]">
             {c("book")} <ArrowIcon width={16} height={16} className="lg:hidden xl:block" />
-          </Link>
+          </a>
           <MobileMenu />
         </div>
       </div>

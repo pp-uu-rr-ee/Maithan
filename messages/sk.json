@@ -96,9 +96,8 @@
   "reviews": {
     "label": "Recenzie",
     "title": "Čo hovoria naši klienti",
-    "all": "Všetky recenzie",
-    "comingSoon": "Naše prvé recenzie pribudnú čoskoro.",
-    "countLabel": "recenzií"
+    "text": "Recenzie našich klientov nájdete na Google. Ak ste u nás už boli, budeme radi, keď tam napíšete aj tú svoju.",
+    "cta": "Recenzie na Google"
   },
   "contact": {
     "label": "Kontakt",
@@ -140,11 +139,6 @@
   },
   "footer": {
     "rights": "Všetky práva vyhradené."
-  },
-  "book": {
-    "title": "Rezervácia",
-    "soon": "Online rezervácia sa pripravuje. Zatiaľ nám, prosím, zavolajte.",
-    "back": "Späť na úvod"
   },
   "notFound": {
     "text": "Túto stránku sa nám nepodarilo nájsť.",

@@ -1,13 +1,13 @@
 import Image from "next/image";
-import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { bookingUrl } from "@/lib/booking";
 import { photos } from "@/lib/photos";
 import { ArrowIcon, PhoneIcon } from "./icons";
-import { ReviewBadge } from "./ReviewBadge";
 
 export function Hero() {
   const t = useTranslations("hero");
   const c = useTranslations("common");
+  const locale = useLocale();
   const k = useTranslations("contact");
 
   return (
@@ -22,15 +22,14 @@ export function Hero() {
           <p className="rise rise-3 mt-7 max-w-[500px] text-[17px] leading-relaxed text-ink-soft md:text-[18px]">{t("text")}</p>
 
           <div className="rise rise-3 mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link href="/book" className="btn btn-primary !min-h-[52px] !px-7">
+            <a href={bookingUrl(locale)} className="btn btn-primary !min-h-[52px] !px-7">
               {c("book")} <ArrowIcon width={18} height={18} />
-            </Link>
+            </a>
             <a href={`tel:${c("phoneHref")}`} className="inline-flex min-h-[44px] items-center gap-2 text-[15px] font-semibold text-ink underline decoration-rule underline-offset-[6px] hover:decoration-ink">
               <PhoneIcon width={16} height={16} />
               {c("phone")}
             </a>
           </div>
-          <ReviewBadge />
         </div>
 
         <div className="relative mx-auto w-full max-w-[460px] lg:max-w-none">

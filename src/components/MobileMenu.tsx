@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { bookingUrl } from "@/lib/booking";
 import { Link } from "@/i18n/navigation";
 import { navLinks } from "@/lib/nav";
 import { LanguageSwitch } from "./LanguageSwitch";
@@ -14,6 +15,7 @@ export function MobileMenu() {
   const [open, setOpen] = useState(false);
   const t = useTranslations("nav");
   const c = useTranslations("common");
+  const locale = useLocale();
   const active = useActiveSection();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -98,7 +100,7 @@ export function MobileMenu() {
             </div>
 
             <div className="flex flex-1 flex-col overflow-y-auto px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:px-8">
-              <nav aria-label={t("main")} className="mt-6">
+              <nav aria-label={t("main")}>
                 <ol>
                   {navLinks.map((l, i) => {
                     const on = active === l.id;
@@ -108,10 +110,10 @@ export function MobileMenu() {
                           href={`/#${l.id}`}
                           aria-current={on ? "location" : undefined}
                           onClick={() => setOpen(false)}
-                          className={`flex min-h-[76px] items-baseline gap-4 ${on ? "text-accent-ink" : "text-ink"}`}
+                          className={`flex items-baseline gap-3 py-5 ${on ? "text-accent-ink" : "text-ink"}`}
                         >
-                          <span className="w-7 text-[13px] font-semibold tabular-nums text-ink-soft">0{i + 1}</span>
-                          <span className="display text-[40px]">{t(l.key)}</span>
+                          <span className="w-6 shrink-0 text-[13px] font-semibold tabular-nums text-ink-soft">0{i + 1}</span>
+                          <span className="display text-[38px] leading-none">{t(l.key)}</span>
                         </Link>
                       </li>
                     );
@@ -122,9 +124,9 @@ export function MobileMenu() {
               <LanguageSwitch variant="menu" className="mt-8" />
 
               <div className="mt-auto grid gap-3 pt-8">
-                <Link href="/book" onClick={() => setOpen(false)} className="btn btn-primary w-full !min-h-[52px]">
+                <a href={bookingUrl(locale)} onClick={() => setOpen(false)} className="btn btn-primary w-full !min-h-[52px]">
                   {c("book")} <ArrowIcon width={18} height={18} />
-                </Link>
+                </a>
                 <a href={`tel:${c("phoneHref")}`} className="btn btn-outline w-full !min-h-[52px]">
                   <PhoneIcon width={16} height={16} />
                   {c("phone")}
