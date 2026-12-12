@@ -42,6 +42,7 @@
 - เมนูมือถือต้อง render ผ่าน portal เพราะ `backdrop-blur` หรือ transform บน header ทำให้ `position: fixed` ผิด
 - ผู้ใช้มักเปิด dev server เองที่ **พอร์ต 3000** ห้ามปิดของเขา ใช้ `http://localhost:3000` ทดสอบได้ (config ของ Claude ใน `.claude/launch.json` ใช้พอร์ต 3100)
 - ตรวจงานด้วย `npx tsc --noEmit`, `npm run lint` และ `npm run build`
+- **ทุกหน้ามี `noindex, nofollow`** (ใน `src/app/[locale]/layout.tsx`) กัน Google เก็บเว็บทดลองบน Vercel ตอนเปิดเว็บจริงต้องตั้ง env `SITE_INDEXABLE=true` บน production
 
 **Git:** `main` มี `5bdd482` scaffold และ `a2f0be8 landing page` งานดีไซน์โทนเขียว (`9b2b92e`, `cede2e0`) merge เข้า `main` แล้ว (fast-forward) ยัง**ไม่มี remote** ผู้ใช้ได้วิธีเพิ่ม remote แล้ว (GitHub Desktop หรือ `git remote add`) โฟลเดอร์ `.git` เดิมถูกแทนที่ตอนตั้งโปรเจกต์ ถ้ามี repo บน GitHub อยู่ก่อน ต้องเช็กก่อน push
 

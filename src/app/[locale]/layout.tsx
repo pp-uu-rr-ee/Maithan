@@ -30,7 +30,12 @@ export async function generateMetadata({
 }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
-  return { title: t("title"), description: t("description") };
+  return {
+    title: t("title"),
+    description: t("description"),
+    // Keep test deployments out of search engines. Set SITE_INDEXABLE=true on the real site at launch.
+    robots: process.env.SITE_INDEXABLE === "true" ? undefined : { index: false, follow: false },
+  };
 }
 
 export default async function LocaleLayout({
