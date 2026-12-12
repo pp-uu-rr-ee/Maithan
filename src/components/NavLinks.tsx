@@ -10,8 +10,8 @@ export function NavLinks() {
   const active = useActiveSection();
 
   return (
-    <nav aria-label={t("main")} className="hidden lg:block">
-      <ul className="flex items-center gap-5 xl:gap-7">
+    <nav aria-label={t("main")} className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
+      <ul className="flex items-center gap-4 xl:gap-6">
         {navLinks.map((l) => {
           const on = active === l.id;
           return (
@@ -19,7 +19,7 @@ export function NavLinks() {
               <Link
                 href={`/#${l.id}`}
                 aria-current={on ? "location" : undefined}
-                className={`group relative flex min-h-[44px] items-center text-[13px] font-semibold uppercase tracking-[0.16em] transition-colors ${
+                className={`group relative flex min-h-[44px] items-center whitespace-nowrap text-[12px] font-semibold uppercase tracking-[0.12em] xl:text-[13px] xl:tracking-[0.16em] transition-colors ${
                   on ? "text-gold" : "text-cream hover:text-gold"
                 }`}
               >
