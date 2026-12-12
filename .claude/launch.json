@@ -1,7 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "maithan-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "-p", "3100"], "port": 3100 },
-    { "name": "maithan-redesign-b", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "../Maithan-redesign-b", "run", "dev", "--", "-p", "3200"], "port": 3200 }
+    { "name": "maithan-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "-p", "3100"], "port": 3100 }
   ]
 }
