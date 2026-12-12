@@ -73,13 +73,13 @@
       },
       "aroma": {
         "name": "Aromaterapeutická masáž",
-        "text": "Masáž s teplým kokosovým olejom a esenciálnymi vôňami pre hlboké uvoľnenie zmyslov.",
+        "text": "Masáž s teplým olejom s jemnou vôňou, ktorá pomáha uvoľniť telo aj myseľ.",
         "lengths": "60 / 90 MIN"
       },
-      "herbal": {
-        "name": "Bylinková masáž",
-        "text": "Teplé bylinkové obklady prikladané na telo — tradičná thajská metóda proti napätiu a bolesti svalov.",
-        "lengths": "75 MIN"
+      "coco": {
+        "name": "Teplá olejová masáž",
+        "text": "Masáž s teplým kokosovým olejom, ktorý obsahuje množstvo vitamínov a antioxidantov.",
+        "lengths": "60 / 90 MIN"
       },
       "pregnancy": {
         "name": "Tehotenská masáž",

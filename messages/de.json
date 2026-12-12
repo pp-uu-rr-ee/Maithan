@@ -65,11 +65,11 @@
       },
       "aroma": {
         "name": "Aromatherapie-Massage",
-        "text": "Massage mit warmem Kokosöl und ätherischen Ölen für tiefe Entspannung der Sinne."
+        "text": "Massage mit warmem, sanft duftendem Öl, das Körper und Geist entspannen hilft."
       },
-      "herbal": {
-        "name": "Kräutermassage",
-        "text": "Warme Kräuterstempel, die auf den Körper aufgelegt werden — eine traditionelle thailändische Methode gegen Verspannungen und Muskelschmerzen."
+      "coco": {
+        "name": "Warme Ölmassage",
+        "text": "Massage mit warmem Kokosöl, das reich an Vitaminen und Antioxidantien ist."
       },
       "pregnancy": {
         "name": "Schwangerschaftsmassage",

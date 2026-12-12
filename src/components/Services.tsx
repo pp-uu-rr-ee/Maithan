@@ -1,18 +1,18 @@
 import { useLocale, useTranslations } from "next-intl";
 import { bookingUrl } from "@/lib/booking";
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
-import { Crown, Drop, HandHeart, Leaf, PersonSimpleTaiChi, Users } from "@phosphor-icons/react/dist/ssr";
+import { Crown, Drop, HandHeart, PersonSimpleTaiChi, TreePalm, Users } from "@phosphor-icons/react/dist/ssr";
 import { ArrowIcon } from "./icons";
 import { SectionHead } from "./SectionHead";
 
-const keys = ["traditional", "royal", "aroma", "herbal", "pregnancy", "couples"] as const;
+const keys = ["traditional", "royal", "aroma", "coco", "pregnancy", "couples"] as const;
 
 // Phosphor icons (MIT), light weight: one family, thin lines that match the gold ornaments.
 const icons: Record<(typeof keys)[number], PhosphorIcon> = {
   traditional: PersonSimpleTaiChi, // stretching, the heart of Thai massage
   royal: Crown,
-  aroma: Drop, // warm oil
-  herbal: Leaf, // herbal compress
+  aroma: Drop, // scented oil
+  coco: TreePalm, // warm coconut oil ("Hot Coco" in the shop's price list)
   pregnancy: HandHeart, // gentle care
   couples: Users,
 };
@@ -39,9 +39,12 @@ export function Services() {
                 </span>
                 <h3 className="display mt-6 text-[30px] leading-tight text-ink">{t(`items.${k}.name`)}</h3>
                 <p className="mt-3 flex-1 text-[15px] leading-relaxed text-ink-soft">{t(`items.${k}.text`)}</p>
-                <p className="mt-6 border-t border-rule pt-5 text-[12px] font-bold uppercase tracking-[0.2em] text-gold-ink tabular-nums">
-                  {t(`items.${k}.lengths`)}
-                </p>
+                {/* length only where the shop has confirmed it */}
+                {t.has(`items.${k}.lengths`) && (
+                  <p className="mt-6 border-t border-rule pt-5 text-[12px] font-bold uppercase tracking-[0.2em] text-gold-ink tabular-nums">
+                    {t(`items.${k}.lengths`)}
+                  </p>
+                )}
               </li>
             );
           })}

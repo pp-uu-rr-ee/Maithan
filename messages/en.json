@@ -65,11 +65,11 @@
       },
       "aroma": {
         "name": "Aromatherapy massage",
-        "text": "A massage with warm coconut oil and essential oils for deep relaxation of the senses."
+        "text": "A massage with warm, gently scented oil that helps you relax body and mind."
       },
-      "herbal": {
-        "name": "Herbal massage",
-        "text": "Warm herbal compresses placed on the body — a traditional Thai method against tension and sore muscles."
+      "coco": {
+        "name": "Warm oil massage",
+        "text": "A massage with warm coconut oil, which is rich in vitamins and antioxidants."
       },
       "pregnancy": {
         "name": "Pregnancy massage",
