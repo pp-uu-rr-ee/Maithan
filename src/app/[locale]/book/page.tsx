@@ -13,11 +13,11 @@ export default async function BookPage({ params }: PageProps<"/[locale]/book">) 
   return (
     <>
       <Header />
-      <main className="flex min-h-screen flex-col items-center justify-center bg-deep px-5 text-center">
-        <h1 className="font-serif text-[32px] text-cream">{t("title")}</h1>
-        <p className="mt-4 max-w-md text-warm">{t("soon")}</p>
-        <a href={`tel:${c("phoneHref")}`} className="btn btn-gold mt-6">{c("phone")}</a>
-        <Link href="/" className="mt-4 text-[14px] text-gold-light underline">{t("back")}</Link>
+      <main id="main" className="flex min-h-screen flex-col items-center justify-center px-5 pt-[72px] text-center">
+        <h1 className="h2 text-ink">{t("title")}</h1>
+        <p className="mt-5 max-w-md text-[17px] text-ink-soft">{t("soon")}</p>
+        <a href={`tel:${c("phoneHref")}`} className="btn btn-primary mt-8">{c("phone")}</a>
+        <Link href="/" className="btn btn-outline mt-3">{t("back")}</Link>
       </main>
       <Footer />
     </>

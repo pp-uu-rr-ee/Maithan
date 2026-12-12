@@ -46,15 +46,15 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div role="status" className="flex flex-col items-center px-6 py-12 text-center md:px-8">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-forest text-gold-light">
+      <div role="status" className="flex flex-col items-center px-6 py-14 text-center md:px-10">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-white">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
             <path d="m5 12.5 4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
-        <p className="mt-4 font-serif text-[20px] text-cream">{t("success")}</p>
-        <p className="mt-1 text-[15px] text-warm">{t("successText")}</p>
-        <button type="button" onClick={() => setStatus("idle")} className="mt-6 text-[14px] text-gold-light underline underline-offset-4">
+        <p className="display mt-5 text-[30px] text-ink">{t("success")}</p>
+        <p className="mt-2 text-[16px] text-ink-soft">{t("successText")}</p>
+        <button type="button" onClick={() => setStatus("idle")} className="btn btn-outline mt-7">
           {t("sendAnother")}
         </button>
       </div>
@@ -62,16 +62,16 @@ export function ContactForm() {
   }
 
   const input = (bad?: boolean) =>
-    `mt-2 w-full rounded-xl border bg-night px-4 py-3 text-[16px] text-cream placeholder:text-warm/60 transition-colors focus:border-gold focus:outline-none ${
-      bad ? "border-error/70" : "border-white/15 hover:border-white/25"
+    `mt-1 w-full border-0 border-b-2 bg-transparent px-0 py-3 text-[16px] text-ink placeholder:text-ink-soft/70 transition-colors focus:border-accent focus:outline-none focus-visible:outline-none ${
+      bad ? "border-error" : "border-field hover:border-ink"
     }`;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="relative px-6 py-7 md:px-8 md:py-8">
-      <h3 className="font-serif text-[22px] text-cream">{s("formTitle")}</h3>
-      <p className="mt-1 text-[15px] text-warm">{s("formIntro")}</p>
+    <form onSubmit={onSubmit} noValidate className="relative px-6 py-8 md:px-10 md:py-10">
+      <h3 className="display text-[34px] text-ink">{s("formTitle")}</h3>
+      <p className="mt-2 text-[15px] text-ink-soft">{s("formIntro")}</p>
 
-      <div className="mt-6 grid gap-5">
+      <div className="mt-8 grid gap-7">
         {fields.map((f) => {
           const id = `cf-${f}`;
           const err = errors[f];
@@ -84,7 +84,7 @@ export function ContactForm() {
           };
           return (
             <div key={f}>
-              <label htmlFor={id} className="text-[12px] font-medium uppercase tracking-[0.12em] text-warm">
+              <label htmlFor={id} className="text-[12px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
                 {t(f)}
               </label>
               {f === "message" ? (
@@ -99,8 +99,8 @@ export function ContactForm() {
                 />
               )}
               {err && (
-                <p id={`${id}-err`} className="mt-1.5 flex items-center gap-1.5 text-[13px] text-error">
-                  <AlertIcon /> {t("required")}
+                <p id={`${id}-err`} className="mt-2 flex items-center gap-2 text-[14px] font-medium text-error">
+                  <AlertIcon width={16} height={16} /> {t("required")}
                 </p>
               )}
             </div>
@@ -113,8 +113,8 @@ export function ContactForm() {
       </div>
 
       {status === "error" && (
-        <p role="alert" className="mt-5 flex items-start gap-2 rounded-xl border border-error/30 bg-error/[0.06] px-4 py-3 text-[14px] text-error">
-          <AlertIcon className="mt-0.5 shrink-0" />
+        <p role="alert" className="mt-7 flex items-start gap-3 rounded-2xl border border-error/40 bg-[#f8e7e3] px-4 py-4 text-[15px] text-error">
+          <AlertIcon width={18} height={18} className="mt-0.5 shrink-0" />
           <span>
             {t.rich("error", {
               phone: (chunks) => (
@@ -127,9 +127,9 @@ export function ContactForm() {
         </p>
       )}
 
-      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[13px] text-warm sm:max-w-[260px]">{t("privacy")}</p>
-        <button type="submit" disabled={status === "sending"} aria-busy={status === "sending"} className="btn btn-gold w-full shrink-0 whitespace-nowrap disabled:opacity-60 sm:w-auto">
+      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-[13px] leading-snug text-ink-soft sm:max-w-[260px]">{t("privacy")}</p>
+        <button type="submit" disabled={status === "sending"} aria-busy={status === "sending"} className="btn btn-primary w-full shrink-0 !min-h-[52px] !px-7 disabled:opacity-60 sm:w-auto">
           {status === "sending" ? t("sending") : t("send")}
         </button>
       </div>

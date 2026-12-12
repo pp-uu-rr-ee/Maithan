@@ -8,18 +8,17 @@ export async function ReviewBadge() {
   if (reviews.length < 3) return null;
   const locale = await getLocale();
   const t = await getTranslations("reviews");
-  const score = averageScore(reviews);
-  const rounded = Math.round(Number(score));
+  const score = Number(averageScore(reviews));
 
   return (
-    <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/30 px-4 py-2 text-[13px]">
-      <span aria-hidden className="flex text-gold">
+    <p className="mt-8 inline-flex items-center gap-2 text-[15px] text-ink">
+      <span aria-hidden className="flex text-accent">
         {Array.from({ length: 5 }, (_, i) => (
-          <StarIcon key={i} className={i < rounded ? "" : "opacity-30"} />
+          <StarIcon key={i} width={18} height={18} className={i < Math.round(score) ? "" : "opacity-30"} />
         ))}
       </span>
-      <strong>{Number(score).toLocaleString(locale, { minimumFractionDigits: 1 })}</strong>
-      <span className="text-warm">· {reviews.length} {t("countLabel")}</span>
+      <strong>{score.toLocaleString(locale, { minimumFractionDigits: 1 })}</strong>
+      <span className="text-ink-soft">· {reviews.length} {t("countLabel")}</span>
     </p>
   );
 }

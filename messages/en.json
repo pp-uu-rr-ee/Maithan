@@ -13,7 +13,9 @@
     "close": "Close",
     "language": "Language",
     "home": "MAITHAN – home",
-    "main": "Main menu"
+    "main": "Main menu",
+    "skip": "Skip to content",
+    "callShort": "Call"
   },
   "common": {
     "book": "Book an appointment"

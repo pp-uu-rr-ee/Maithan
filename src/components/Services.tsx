@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { ArrowIcon, ServiceIcons } from "./icons";
+import { ArrowIcon } from "./icons";
 
 const keys = ["traditional", "royal", "aroma", "herbal", "pregnancy", "couples"] as const;
 
@@ -9,35 +9,32 @@ export function Services() {
   const c = useTranslations("common");
 
   return (
-    <section id="services" className="bg-forest py-20 md:py-24">
-      <div className="mx-auto max-w-[1020px] px-5">
-        <p className="eyebrow">{t("label")}</p>
-        <h2 className="h-section mt-3">{t("title")}</h2>
-
-        <ul className="mt-14 grid md:grid-cols-3">
-          {keys.map((k, i) => {
-            const Icon = ServiceIcons[k];
-            return (
-              <li
-                key={k}
-                className={`border-line px-6 py-8 max-md:border-b md:py-9 md:[&:nth-child(n+4)]:border-t ${
-                  i % 3 !== 0 ? "md:border-l" : ""
-                }`}
-              >
-                <span className="text-gold-light"><Icon /></span>
-                <h3 className="mt-5 font-serif text-[18px] text-cream">{t(`items.${k}.name`)}</h3>
-                <p className="mt-3 text-[13px] leading-relaxed text-cream/80">{t(`items.${k}.text`)}</p>
-                <p className="mt-4 text-[12px] tracking-[0.12em] text-gold-light">{t(`items.${k}.lengths`)}</p>
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className="mt-12 flex justify-center">
+    <section id="services" className="bg-shell py-24 md:py-32">
+      <div className="mx-auto max-w-[1240px] px-5 md:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-8">
+          <div>
+            <p className="kicker">02 · {t("label")}</p>
+            <h2 className="h2 mt-6 max-w-[640px] text-ink">{t("title")}</h2>
+          </div>
           <Link href="/book" className="btn btn-outline">
-            {c("book")} <ArrowIcon />
+            {c("book")} <ArrowIcon width={16} height={16} />
           </Link>
         </div>
+
+        <ol className="mt-14 border-t border-ink">
+          {keys.map((k, i) => (
+            <li key={k} className="border-b border-rule">
+              <div className="grid gap-x-8 gap-y-2 py-8 md:grid-cols-[56px_minmax(0,1fr)_minmax(0,1.1fr)_7.5rem] md:items-baseline">
+                <span className="text-[13px] font-semibold tabular-nums text-accent-ink">0{i + 1}</span>
+                <h3 className="display text-[30px] text-ink md:text-[34px]">{t(`items.${k}.name`)}</h3>
+                <p className="max-w-[460px] text-[15px] leading-relaxed text-ink-soft">{t(`items.${k}.text`)}</p>
+                <p className="whitespace-nowrap text-[14px] font-semibold tabular-nums text-ink md:text-right">
+                  {t(`items.${k}.lengths`).toLowerCase()}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

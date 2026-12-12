@@ -12,19 +12,13 @@ export function MapEmbed() {
 
   if (loaded) {
     return (
-      <div className="relative h-[240px] bg-night md:h-[260px]">
-        <iframe
-          title={t("mapTitle")}
-          src={mapsEmbedUrl}
-          className="h-full w-full border-0"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
+      <div className="relative h-[260px] bg-night-2">
+        <iframe title={t("mapTitle")} src={mapsEmbedUrl} className="h-full w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
         <a
           href={mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute left-3 top-3 inline-flex min-h-[36px] items-center rounded-full bg-black/85 px-3.5 text-[13px] font-medium text-gold-light"
+          className="absolute left-3 top-3 inline-flex min-h-[44px] items-center rounded-full bg-ink px-4 text-[14px] font-semibold text-sand shadow"
         >
           {t("openInMaps")} ↗
         </a>
@@ -32,27 +26,22 @@ export function MapEmbed() {
     );
   }
 
-  // Before the click: a calm placeholder, so no visitor data goes to Google (Q13).
+  // Before the click: a placeholder, so no visitor data goes to Google (Q13).
   return (
-    <div className="map-grid relative flex h-[240px] flex-col items-center justify-center gap-3 border-b border-white/[0.08] bg-night px-6 text-center md:h-[260px]">
-      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-forest text-gold-light ring-8 ring-forest/30">
+    <div className="on-dark dots flex min-h-[260px] flex-col items-center justify-center gap-4 bg-night-2 px-6 py-8 text-center">
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-white">
         <PinIcon width={22} height={22} />
       </span>
       <p className="max-w-[300px] text-[15px] text-cream">{c("address")}</p>
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        <button type="button" onClick={() => setLoaded(true)} className="btn btn-outline !min-h-[40px] text-[14px]">
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <button type="button" onClick={() => setLoaded(true)} className="btn btn-light !min-h-[44px]">
           {t("showMap")}
         </button>
-        <a
-          href={mapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-[40px] items-center px-3 text-[14px] text-gold-light underline-offset-4 hover:underline"
-        >
+        <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary !min-h-[44px]">
           {t("directions")} ↗
         </a>
       </div>
-      <p className="text-[12px] text-warm">{t("mapNote")}</p>
+      <p className="text-[13px] text-muted">{t("mapNote")}</p>
     </div>
   );
 }

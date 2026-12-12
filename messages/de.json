@@ -13,7 +13,9 @@
     "close": "Schließen",
     "language": "Sprache",
     "home": "MAITHAN – Startseite",
-    "main": "Hauptmenü"
+    "main": "Hauptmenü",
+    "skip": "Zum Inhalt springen",
+    "callShort": "Anrufen"
   },
   "common": {
     "book": "Termin buchen"

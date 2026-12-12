@@ -14,7 +14,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   return (
     <>
       <Header />
-      <main>
+      <main id="main">
         <Hero />
         <About />
         <Services />

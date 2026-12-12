@@ -45,7 +45,7 @@ export function MobileMenu() {
       }
     };
     // Close if the screen becomes wide enough for the normal top bar.
-    const mq = window.matchMedia("(min-width: 768px)");
+    const mq = window.matchMedia("(min-width: 1024px)");
     const onWide = () => mq.matches && setOpen(false);
 
     window.addEventListener("keydown", onKey);
@@ -66,9 +66,10 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-cream active:bg-white/5"
+        className="flex min-h-[44px] items-center gap-2 rounded-full border border-ink px-4 text-[14px] font-semibold text-ink transition-colors hover:bg-ink hover:text-sand lg:hidden"
       >
-        <MenuIcon />
+        <MenuIcon width={18} height={18} />
+        {t("menu")}
       </button>
 
       {open &&
@@ -78,11 +79,10 @@ export function MobileMenu() {
             role="dialog"
             aria-modal="true"
             aria-label={t("menu")}
-            className="menu-in fixed inset-0 z-[60] flex flex-col bg-night md:hidden"
+            className="menu-in fixed inset-0 z-[60] flex flex-col bg-sand lg:hidden"
           >
-            {/* Same height and positions as the top bar, so nothing jumps when the menu opens */}
-            <div className="flex h-[70px] shrink-0 items-center justify-between border-b border-white/[0.06] px-5">
-              <Link href="/" aria-label={t("home")} onClick={() => setOpen(false)}>
+            <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-rule px-5 md:px-8">
+              <Link href="/" aria-label={t("home")} onClick={() => setOpen(false)} className="text-ink">
                 <Logo />
               </Link>
               <button
@@ -90,44 +90,42 @@ export function MobileMenu() {
                 type="button"
                 aria-label={t("close")}
                 onClick={close}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-cream active:bg-white/5"
+                className="flex min-h-[44px] items-center gap-2 rounded-full border border-ink px-4 text-[14px] font-semibold text-ink"
               >
-                <CloseIcon />
+                <CloseIcon width={18} height={18} />
+                {t("close")}
               </button>
             </div>
 
-            <div className="flex flex-1 flex-col overflow-y-auto px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-              <nav aria-label={t("main")} className="mt-4">
-                <ul>
-                  {navLinks.map((l) => {
+            <div className="flex flex-1 flex-col overflow-y-auto px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:px-8">
+              <nav aria-label={t("main")} className="mt-6">
+                <ol>
+                  {navLinks.map((l, i) => {
                     const on = active === l.id;
                     return (
-                      <li key={l.key} className="border-b border-white/[0.08]">
+                      <li key={l.key} className="border-b border-rule">
                         <Link
                           href={`/#${l.id}`}
                           aria-current={on ? "location" : undefined}
                           onClick={() => setOpen(false)}
-                          className={`flex min-h-[64px] items-center justify-between font-serif text-[24px] ${
-                            on ? "text-gold-light" : "text-cream"
-                          }`}
+                          className={`flex min-h-[76px] items-baseline gap-4 ${on ? "text-accent-ink" : "text-ink"}`}
                         >
-                          {t(l.key)}
-                          <ArrowIcon className={on ? "text-gold" : "text-warm"} />
+                          <span className="w-7 text-[13px] font-semibold tabular-nums text-ink-soft">0{i + 1}</span>
+                          <span className="display text-[40px]">{t(l.key)}</span>
                         </Link>
                       </li>
                     );
                   })}
-                </ul>
+                </ol>
               </nav>
 
-              <p className="eyebrow mt-8">{t("language")}</p>
-              <LanguageSwitch variant="menu" className="mt-3" />
+              <LanguageSwitch variant="menu" className="mt-8" />
 
               <div className="mt-auto grid gap-3 pt-8">
-                <Link href="/book" onClick={() => setOpen(false)} className="btn btn-gold w-full">
-                  {c("book")} <ArrowIcon />
+                <Link href="/book" onClick={() => setOpen(false)} className="btn btn-primary w-full !min-h-[52px]">
+                  {c("book")} <ArrowIcon width={18} height={18} />
                 </Link>
-                <a href={`tel:${c("phoneHref")}`} className="btn btn-call w-full">
+                <a href={`tel:${c("phoneHref")}`} className="btn btn-outline w-full !min-h-[52px]">
                   <PhoneIcon width={16} height={16} />
                   {c("phone")}
                 </a>

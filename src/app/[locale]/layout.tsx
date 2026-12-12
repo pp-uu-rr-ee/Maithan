@@ -1,23 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Gelasio, Inter } from "next/font/google";
+import { Fraunces, Manrope } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
-const gelasio = Gelasio({
-  variable: "--font-gelasio",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin", "latin-ext"],
+  axes: ["SOFT", "opsz"],
+  style: ["normal", "italic"],
   display: "swap",
 });
-const inter = Inter({
-  variable: "--font-inter",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
-export const viewport: Viewport = { themeColor: "#050505" };
+export const viewport: Viewport = { themeColor: "#f1f2ea" };
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -38,10 +40,12 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "nav" });
 
   return (
-    <html lang={locale} className={`${gelasio.variable} ${inter.variable}`}>
+    <html lang={locale} className={`${fraunces.variable} ${manrope.variable}`}>
       <body>
+        <a href="#main" className="skip-link">{t("skip")}</a>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

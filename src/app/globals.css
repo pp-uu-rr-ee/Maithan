@@ -1,23 +1,39 @@
 @import "tailwindcss";
 
+/*
+  Green editorial theme (same layout as before, new colours).
+  Pale sage pages, deep green ink, forest-green actions, a dark green "night" for Contact and the footer,
+  and a soft gold (matching the logo) for small highlights on dark areas.
+  Text pairs measured: ink/sand 14.0, ink-soft/sand 6.0, accent-ink/sand 7.4, white/accent 6.3,
+  cream/night 14.4, muted/night 8.1, gold/night 8.3, muted/night-2 6.9.
+*/
 @theme {
-  --color-night: #050505;
-  --color-soft: #0f0f0f;
-  --color-forest: #0f3e2e;
-  --color-deep: #0a2921;
-  --color-line: #215040;
-  --color-gold: #caa229;
-  --color-gold-light: #e6c65c;
-  --color-cream: #f7f3e8;
-  --color-warm: #b5b0a3;
-  --color-error: #ff9b8f;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-serif: var(--font-gelasio), Georgia, serif;
+  --color-sand: #f1f2ea;
+  --color-shell: #e3e8db;
+  --color-paper: #fafbf6;
+  --color-ink: #15261d;
+  --color-ink-soft: #4e5f55;
+  --color-rule: #d3dacd;
+  --color-field: #7a887e;
+  --color-accent: #2e6b4e;
+  --color-accent-ink: #24573f;
+  --color-error: #a3261b;
+
+  --color-night: #0f231a;
+  --color-night-2: #173126;
+  --color-night-line: #2b4a3b;
+  --color-cream: #eef1e8;
+  --color-muted: #a8baae;
+  --color-gold: #d8b45a;
+
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  scroll-padding-top: 80px;
+  -webkit-text-size-adjust: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -33,104 +49,162 @@ html {
 }
 
 body {
-  background: var(--color-night);
-  color: var(--color-cream);
+  background: var(--color-sand);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold-light);
+  outline: 2px solid var(--color-accent-ink);
   outline-offset: 3px;
+  border-radius: 4px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--color-gold);
 }
 
 @layer components {
-.eyebrow {
-  font-size: 13px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-gold);
-  font-weight: 500;
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 50, "opsz" 144;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+
+  /* Small label above a heading: "01 — Služby" */
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-ink);
+  }
+  .kicker::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+  }
+  .on-dark .kicker {
+    color: var(--color-gold);
+  }
+
+  .h2 {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 50, "opsz" 144;
+    letter-spacing: -0.02em;
+    font-size: 40px;
+    line-height: 1.05;
+  }
+  @media (min-width: 768px) {
+    .h2 {
+      font-size: 60px;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.4rem;
+    border-radius: 9999px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-accent-ink);
+  }
+  .btn-outline {
+    border: 1px solid var(--color-ink);
+    color: var(--color-ink);
+  }
+  .btn-outline:hover {
+    background: var(--color-ink);
+    color: var(--color-sand);
+  }
+  .btn-light {
+    border: 1px solid var(--color-cream);
+    color: var(--color-cream);
+  }
+  .btn-light:hover {
+    background: var(--color-cream);
+    color: var(--color-night);
+  }
+
+  /* Arch-topped photo frame, a nod to Thai temple windows */
+  .arch {
+    border-radius: 9999px 9999px 20px 20px;
+    overflow: hidden;
+  }
 }
 
-.h-section {
-  font-family: var(--font-serif);
-  color: var(--color-cream);
-  font-size: 28px;
-  line-height: 1.2;
-}
-@media (min-width: 768px) {
-  .eyebrow {
-    letter-spacing: 0.22em;
-  }
-  .h-section {
-    font-size: 36px;
-  }
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0 1.4rem;
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.7rem 1.1rem;
   border-radius: 9999px;
-  font-size: 15px;
-  font-weight: 500;
-  text-align: center;
-  transition: background-color 0.2s, border-color 0.2s;
-}
-.btn-gold {
-  background: var(--color-gold);
-  color: #000;
-}
-.btn-gold:hover {
-  background: var(--color-gold-light);
-}
-.btn-outline {
-  border: 1px solid var(--color-gold);
-  color: #fff;
-}
-.btn-outline:hover {
-  background: rgb(202 162 41 / 0.12);
-}
-.btn-call {
-  background: var(--color-forest);
-  color: var(--color-cream);
+  background: var(--color-ink);
+  color: var(--color-sand);
   font-weight: 600;
 }
-.btn-call:hover {
-  background: var(--color-line);
-}
+.skip-link:focus {
+  top: 1rem;
 }
 
 @keyframes menu-in {
   from {
     opacity: 0;
+    transform: translateY(-8px);
   }
   to {
     opacity: 1;
+    transform: none;
   }
 }
 .menu-in {
-  animation: menu-in 0.18s ease-out;
+  animation: menu-in 0.22s ease-out;
 }
 
-/* Faint grid of thin green lines behind the map placeholder, fading towards the edges */
-.map-grid::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgb(33 80 64 / 0.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(33 80 64 / 0.22) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: center;
-  mask-image: radial-gradient(ellipse at center, #000 40%, transparent 85%);
-  pointer-events: none;
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
-.map-grid > * {
-  position: relative;
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rise-2 {
+  animation-delay: 0.12s;
+}
+.rise-3 {
+  animation-delay: 0.24s;
+}
+
+/* Dotted texture behind the map placeholder */
+.dots {
+  background-image: radial-gradient(rgb(238 241 232 / 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
 }

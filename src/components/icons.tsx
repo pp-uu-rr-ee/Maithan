@@ -104,3 +104,28 @@ export const ServiceIcons = {
     </svg>
   ),
 };
+
+export const PersonIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="8" r="3.5" />
+    <path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7" />
+  </svg>
+);
+export const ParkingIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <rect x="4" y="4" width="16" height="16" rx="3" />
+    <path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3" />
+  </svg>
+);
+export const CalendarIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <rect x="4" y="5.5" width="16" height="14.5" rx="2" />
+    <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" />
+  </svg>
+);
+export const GiftIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <rect x="4" y="9" width="16" height="11" rx="1.5" />
+    <path d="M3.5 9h17M12 9v11M12 9S10.5 4.5 8 5.5 9 9 12 9Zm0 0s1.5-4.5 4-3.5S15 9 12 9Z" />
+  </svg>
+);

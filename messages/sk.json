@@ -13,7 +13,9 @@
     "close": "Zavrieť",
     "language": "Jazyk",
     "home": "MAITHAN – domov",
-    "main": "Hlavné menu"
+    "main": "Hlavné menu",
+    "skip": "Preskočiť na obsah",
+    "callShort": "Zavolať"
   },
   "common": {
     "book": "Rezervovať termín",
