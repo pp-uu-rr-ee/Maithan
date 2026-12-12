@@ -1,9 +1,21 @@
 import { useLocale, useTranslations } from "next-intl";
 import { bookingUrl } from "@/lib/booking";
-import { ArrowIcon, ServiceIcons } from "./icons";
+import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
+import { Crown, Drop, HandHeart, Leaf, PersonSimpleTaiChi, Users } from "@phosphor-icons/react/dist/ssr";
+import { ArrowIcon } from "./icons";
 import { SectionHead } from "./SectionHead";
 
 const keys = ["traditional", "royal", "aroma", "herbal", "pregnancy", "couples"] as const;
+
+// Phosphor icons (MIT), light weight: one family, thin lines that match the gold ornaments.
+const icons: Record<(typeof keys)[number], PhosphorIcon> = {
+  traditional: PersonSimpleTaiChi, // stretching, the heart of Thai massage
+  royal: Crown,
+  aroma: Drop, // warm oil
+  herbal: Leaf, // herbal compress
+  pregnancy: HandHeart, // gentle care
+  couples: Users,
+};
 
 export function Services() {
   const t = useTranslations("services");
@@ -17,13 +29,13 @@ export function Services() {
 
         <ul className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {keys.map((k) => {
-            const Icon = ServiceIcons[k];
+            const Icon = icons[k];
             return (
               <li key={k} className="group relative flex flex-col border border-rule bg-paper px-7 pb-7 pt-9 text-center transition-shadow hover:shadow-[0_24px_48px_-28px_rgba(13,42,34,0.45)]">
                 {/* gold line across the top of each card */}
                 <span aria-hidden className="absolute inset-x-7 top-0 h-[2px] bg-gold" />
-                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-night text-gold">
-                  <Icon width={26} height={26} />
+                <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-night text-gold ring-1 ring-gold/70 ring-offset-4 ring-offset-paper">
+                  <Icon size={32} weight="light" aria-hidden />
                 </span>
                 <h3 className="display mt-6 text-[30px] leading-tight text-ink">{t(`items.${k}.name`)}</h3>
                 <p className="mt-3 flex-1 text-[15px] leading-relaxed text-ink-soft">{t(`items.${k}.text`)}</p>

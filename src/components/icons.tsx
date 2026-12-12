@@ -64,47 +64,6 @@ export const AlertIcon = (p: P) => (
   </svg>
 );
 
-const sv = { width: 28, height: 28, strokeWidth: 1.3 };
-export const ServiceIcons = {
-  traditional: (p: P) => (
-    <svg {...base} {...sv} {...p}>
-      <path d="M12 3v3" />
-      <circle cx="12" cy="10" r="3.2" />
-      <path d="M12 13.2V21" />
-    </svg>
-  ),
-  royal: (p: P) => (
-    <svg {...base} {...sv} {...p}>
-      <path d="m4 18 1.5-9 4.5 4 2-6 2 6 4.5-4L20 18Z" />
-      <path d="M4 21h16" />
-    </svg>
-  ),
-  aroma: (p: P) => (
-    <svg {...base} {...sv} {...p}>
-      <path d="M12 3.5s5.5 5.8 5.5 10a5.5 5.5 0 0 1-11 0c0-4.2 5.5-10 5.5-10Z" />
-    </svg>
-  ),
-  herbal: (p: P) => (
-    <svg {...base} {...sv} {...p}>
-      <path d="M12 21v-9" />
-      <path d="M12 12c-3 0-4.5-2-4.5-4.5C10 7.5 12 9 12 12Zm0 0c3 0 4.5-2 4.5-4.5-2.5 0-4.5 1.5-4.5 4.5Z" />
-      <path d="M12 7V3" />
-    </svg>
-  ),
-  pregnancy: (p: P) => (
-    <svg {...base} {...sv} {...p}>
-      <path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14Z" />
-      <path d="M5 19 13 11" />
-    </svg>
-  ),
-  couples: (p: P) => (
-    <svg {...base} {...sv} {...p}>
-      <circle cx="9" cy="12" r="4" />
-      <circle cx="15" cy="12" r="4" />
-    </svg>
-  ),
-};
-
 export const PersonIcon = (p: P) => (
   <svg {...base} {...p}>
     <circle cx="12" cy="8" r="3.5" />
