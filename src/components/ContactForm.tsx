@@ -113,7 +113,7 @@ export function ContactForm() {
       </div>
 
       {status === "error" && (
-        <p role="alert" className="mt-7 flex items-start gap-3 rounded-2xl border border-error/40 bg-[#f8e7e3] px-4 py-4 text-[15px] text-error">
+        <p role="alert" className="mt-7 flex items-start gap-3 rounded-[3px] border border-error/40 bg-[#f8e7e3] px-4 py-4 text-[15px] text-error">
           <AlertIcon width={18} height={18} className="mt-0.5 shrink-0" />
           <span>
             {t.rich("error", {

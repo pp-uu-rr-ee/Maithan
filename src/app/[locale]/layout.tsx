@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin", "latin-ext"],
-  axes: ["SOFT", "opsz"],
+  weight: ["500", "600"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -19,7 +19,7 @@ const manrope = Manrope({
   display: "swap",
 });
 
-export const viewport: Viewport = { themeColor: "#f1f2ea" };
+export const viewport: Viewport = { themeColor: "#0d2a22" };
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -48,7 +48,7 @@ export default async function LocaleLayout({
   const t = await getTranslations({ locale, namespace: "nav" });
 
   return (
-    <html lang={locale} className={`${fraunces.variable} ${manrope.variable}`}>
+    <html lang={locale} className={`${cormorant.variable} ${manrope.variable}`}>
       <body>
         <a href="#main" className="skip-link">{t("skip")}</a>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>

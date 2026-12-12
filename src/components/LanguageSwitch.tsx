@@ -45,11 +45,11 @@ export function LanguageSwitch({ className = "", variant = "bar" }: Props) {
             onClick={() => change(l)}
             className={
               big
-                ? `min-h-[48px] min-w-[64px] rounded-full border text-[15px] font-semibold uppercase transition-colors ${
-                    on ? "border-ink bg-ink text-sand" : "border-rule text-ink hover:border-ink"
+                ? `min-h-[48px] min-w-[64px] rounded-[3px] border text-[14px] tracking-[0.1em] font-semibold uppercase transition-colors ${
+                    on ? "border-gold bg-gold text-night" : "border-night-line text-cream hover:border-gold"
                   }`
                 : `min-h-[44px] min-w-[34px] text-[13px] font-semibold uppercase tracking-wider transition-colors ${
-                    on ? "text-ink underline decoration-accent decoration-2 underline-offset-[6px]" : "text-ink-soft hover:text-ink"
+                    on ? "text-gold underline decoration-gold decoration-2 underline-offset-[6px]" : "text-muted hover:text-cream"
                   }`
             }
           >

@@ -1,8 +1,9 @@
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { bookingUrl } from "@/lib/booking";
 import { photos } from "@/lib/photos";
-import { ArrowIcon, PhoneIcon } from "./icons";
+import { ArrowIcon, ClockIcon, PhoneIcon } from "./icons";
+import { Ornament } from "./Ornament";
+import { TempleFrame } from "./TempleFrame";
 
 export function Hero() {
   const t = useTranslations("hero");
@@ -11,57 +12,41 @@ export function Hero() {
   const k = useTranslations("contact");
 
   return (
-    <section className="relative overflow-hidden pt-[72px]">
-      <div className="mx-auto grid max-w-[1240px] items-end gap-10 px-5 pb-12 pt-10 md:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-16 lg:pt-16">
-        <div className="lg:pb-6">
+    <section className="on-dark lattice relative overflow-hidden bg-night pt-[72px] text-cream">
+      <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-5 pb-20 pt-12 md:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-28 lg:pt-20">
+        <div className="text-center lg:text-left">
           <p className="kicker rise">{t("label")}</p>
-          <h1 className="display rise rise-2 mt-6 text-[52px] text-ink sm:text-[72px] lg:text-[96px]">
+          <h1 className="display rise rise-2 mt-6 text-[50px] text-cream sm:text-[68px] lg:text-[88px]">
             <span className="sr-only">{t("title")} — </span>
             {t("tagline")}
           </h1>
-          <p className="rise rise-3 mt-7 max-w-[500px] text-[17px] leading-relaxed text-ink-soft md:text-[18px]">{t("text")}</p>
+          <Ornament className="rise rise-2 mt-8 justify-center lg:justify-start" />
+          <p className="rise rise-3 mx-auto mt-8 max-w-[500px] text-[17px] leading-relaxed text-muted md:text-[18px] lg:mx-0">{t("text")}</p>
 
-          <div className="rise rise-3 mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a href={bookingUrl(locale)} className="btn btn-primary !min-h-[52px] !px-7">
+          <div className="rise rise-3 mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
+            <a href={bookingUrl(locale)} className="btn btn-primary !min-h-[54px] !px-8">
               {c("book")} <ArrowIcon width={18} height={18} />
             </a>
-            <a href={`tel:${c("phoneHref")}`} className="inline-flex min-h-[44px] items-center gap-2 text-[15px] font-semibold text-ink underline decoration-rule underline-offset-[6px] hover:decoration-ink">
+            <a href={`tel:${c("phoneHref")}`} className="btn btn-outline !min-h-[54px]">
               <PhoneIcon width={16} height={16} />
-              {c("phone")}
+              <span className="tracking-[0.06em]">{c("phone")}</span>
             </a>
           </div>
+
+          <p className="rise rise-3 mt-10 inline-flex items-center gap-2 text-[14px] text-muted">
+            <ClockIcon width={16} height={16} className="text-gold" />
+            {k("tueSun")} · <span className="tabular-nums text-cream">{k("open")}</span>
+          </p>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[460px] lg:max-w-none">
-          <div className="arch relative aspect-[4/5] bg-shell">
-            {photos.hero && (
-              <Image src={photos.hero} alt={t("photoAlt")} fill priority sizes="(min-width: 1024px) 480px, 90vw" className="object-cover object-[72%_center]" />
-            )}
-          </div>
-          {/* Hours stamp overlapping the photo */}
-          <div className="absolute -bottom-5 -left-3 rounded-2xl bg-ink px-5 py-4 text-sand shadow-[0_20px_40px_-20px_rgba(15,35,26,0.6)] sm:-left-8">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-gold">{k("hours")}</p>
-            <p className="mt-1 text-[15px]">
-              {k("tueSun")} · <span className="tabular-nums">{k("open")}</span>
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Facts strip */}
-      <div className="border-y border-rule">
-        <dl className="mx-auto grid max-w-[1240px] divide-rule px-5 sm:grid-cols-3 sm:divide-x md:px-8">
-          {[
-            [k("address"), c("address")],
-            [k("phone"), c("phone")],
-            [k("email"), c("email")],
-          ].map(([label, value]) => (
-            <div key={label} className="py-5 sm:px-6 sm:first:pl-0">
-              <dt className="text-[12px] font-semibold uppercase tracking-[0.14em] text-ink-soft">{label}</dt>
-              <dd className="mt-1 text-[15px] text-ink">{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <TempleFrame
+          src={photos.hero}
+          alt={t("photoAlt")}
+          priority
+          sizes="(min-width: 1024px) 460px, 80vw"
+          position="72% center"
+          className="mx-auto aspect-[5/7] w-full max-w-[360px] sm:max-w-[420px] lg:max-w-[460px]"
+        />
       </div>
     </section>
   );

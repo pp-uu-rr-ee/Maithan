@@ -13,10 +13,10 @@ export function Header() {
   const locale = useLocale();
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-rule/80 bg-sand/90 backdrop-blur-md">
+    <header className="on-dark fixed inset-x-0 top-0 z-50 border-b border-night-line bg-night/95 backdrop-blur-md">
       {/* Three columns on desktop: equal side columns keep the links in the true centre of the page. */}
       <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between gap-6 px-5 md:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4 xl:gap-6">
-        <Link href="/" aria-label={t("home")} className="justify-self-start text-ink">
+        <Link href="/" aria-label={t("home")} className="justify-self-start text-cream">
           <Logo />
         </Link>
 

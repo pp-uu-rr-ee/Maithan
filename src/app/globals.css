@@ -1,33 +1,35 @@
 @import "tailwindcss";
 
 /*
-  Green editorial theme (same layout as before, new colours).
-  Pale sage pages, deep green ink, forest-green actions, a dark green "night" for Contact and the footer,
-  and a soft gold (matching the logo) for small highlights on dark areas.
-  Text pairs measured: ink/sand 14.0, ink-soft/sand 6.0, accent-ink/sand 7.4, white/accent 6.3,
-  cream/night 14.4, muted/night 8.1, gold/night 8.3, muted/night-2 6.9.
+  Design B: contemporary Thai, jade and gold.
+  Dark jade sections (header, hero, reviews, footer) alternate with warm ivory ones.
+  Gold matches the logo; on light backgrounds text uses the deeper gold-ink.
+  Text pairs measured: ink/sand 14.2, ink/shell 12.9, ink-soft/sand 6.0, ink-soft/shell 5.4,
+  accent-ink/sand 9.6, sand/accent 7.6, gold-ink/sand 5.1, gold-ink/shell 4.7, error/paper 7.0,
+  cream/night 13.2, muted/night 8.2, gold/night 7.6, night/gold 7.6, muted/night-2 6.7, gold/night-2 6.2.
 */
 @theme {
-  --color-sand: #f1f2ea;
-  --color-shell: #e3e8db;
-  --color-paper: #fafbf6;
-  --color-ink: #15261d;
-  --color-ink-soft: #4e5f55;
-  --color-rule: #d3dacd;
-  --color-field: #7a887e;
-  --color-accent: #2e6b4e;
-  --color-accent-ink: #24573f;
+  --color-sand: #f7f2e6;
+  --color-shell: #efe7d4;
+  --color-paper: #fcf9f1;
+  --color-ink: #13261f;
+  --color-ink-soft: #535f58;
+  --color-rule: #ddd3bd;
+  --color-field: #8a8472;
+  --color-accent: #1d5644;
+  --color-accent-ink: #174636;
+  --color-gold-ink: #83601f;
   --color-error: #a3261b;
 
-  --color-night: #0f231a;
-  --color-night-2: #173126;
-  --color-night-line: #2b4a3b;
-  --color-cream: #eef1e8;
-  --color-muted: #a8baae;
-  --color-gold: #d8b45a;
+  --color-night: #0d2a22;
+  --color-night-2: #143a2f;
+  --color-night-line: #2b5245;
+  --color-cream: #f4eedf;
+  --color-muted: #b2c2b8;
+  --color-gold: #d6b264;
 
   --font-sans: var(--font-manrope), system-ui, sans-serif;
-  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
 }
 
 html {
@@ -57,7 +59,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent-ink);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -68,28 +70,22 @@ body {
 @layer components {
   .display {
     font-family: var(--font-display);
-    font-variation-settings: "SOFT" 50, "opsz" 144;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1.02;
+    font-weight: 500;
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.01em;
+    line-height: 1.04;
   }
 
-  /* Small label above a heading: "01 — Služby" */
+  /* Small gold label above a heading */
   .kicker {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    gap: 0.6rem;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--color-accent-ink);
-  }
-  .kicker::before {
-    content: "";
-    width: 28px;
-    height: 1px;
-    background: currentColor;
+    color: var(--color-gold-ink);
   }
   .on-dark .kicker {
     color: var(--color-gold);
@@ -97,14 +93,14 @@ body {
 
   .h2 {
     font-family: var(--font-display);
-    font-variation-settings: "SOFT" 50, "opsz" 144;
-    letter-spacing: -0.02em;
-    font-size: 40px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    font-size: 44px;
     line-height: 1.05;
   }
   @media (min-width: 768px) {
     .h2 {
-      font-size: 60px;
+      font-size: 64px;
     }
   }
 
@@ -112,23 +108,32 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    min-height: 48px;
-    padding: 0 1.4rem;
-    border-radius: 9999px;
-    font-size: 15px;
-    font-weight: 600;
+    gap: 0.6rem;
+    min-height: 50px;
+    padding: 0 1.6rem;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     line-height: 1.2;
     white-space: nowrap;
     cursor: pointer;
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
   }
   .btn-primary {
     background: var(--color-accent);
-    color: #fff;
+    color: var(--color-sand);
   }
   .btn-primary:hover {
     background: var(--color-accent-ink);
+  }
+  .on-dark .btn-primary {
+    background: var(--color-gold);
+    color: var(--color-night);
+  }
+  .on-dark .btn-primary:hover {
+    background: var(--color-cream);
   }
   .btn-outline {
     border: 1px solid var(--color-ink);
@@ -138,19 +143,21 @@ body {
     background: var(--color-ink);
     color: var(--color-sand);
   }
-  .btn-light {
-    border: 1px solid var(--color-cream);
+  .btn-light,
+  .on-dark .btn-outline {
+    border: 1px solid var(--color-gold);
     color: var(--color-cream);
   }
-  .btn-light:hover {
-    background: var(--color-cream);
+  .btn-light:hover,
+  .on-dark .btn-outline:hover {
+    background: var(--color-gold);
     color: var(--color-night);
   }
 
-  /* Arch-topped photo frame, a nod to Thai temple windows */
-  .arch {
-    border-radius: 9999px 9999px 20px 20px;
-    overflow: hidden;
+  /* Gold diamond lattice, a quiet nod to Thai temple patterns. Used on dark sections. */
+  .lattice {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 2 42 22 22 42 2 22Z' fill='none' stroke='%23d6b264' stroke-opacity='.09'/%3E%3Ccircle cx='22' cy='22' r='1.6' fill='%23d6b264' fill-opacity='.14'/%3E%3C/svg%3E");
+    background-size: 44px 44px;
   }
 }
 
@@ -205,6 +212,6 @@ body {
 
 /* Dotted texture behind the map placeholder */
 .dots {
-  background-image: radial-gradient(rgb(238 241 232 / 0.14) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(244 238 223 / 0.14) 1px, transparent 1px);
   background-size: 18px 18px;
 }

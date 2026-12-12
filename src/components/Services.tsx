@@ -1,6 +1,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { bookingUrl } from "@/lib/booking";
-import { ArrowIcon } from "./icons";
+import { ArrowIcon, ServiceIcons } from "./icons";
+import { SectionHead } from "./SectionHead";
 
 const keys = ["traditional", "royal", "aroma", "herbal", "pregnancy", "couples"] as const;
 
@@ -12,30 +13,33 @@ export function Services() {
   return (
     <section id="services" className="bg-shell py-24 md:py-32">
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-8">
-          <div>
-            <p className="kicker">02 · {t("label")}</p>
-            <h2 className="h2 mt-6 max-w-[640px] text-ink">{t("title")}</h2>
-          </div>
-          <a href={bookingUrl(locale)} className="btn btn-outline">
-            {c("book")} <ArrowIcon width={16} height={16} />
+        <SectionHead label={t("label")} title={t("title")} center />
+
+        <ul className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {keys.map((k) => {
+            const Icon = ServiceIcons[k];
+            return (
+              <li key={k} className="group relative flex flex-col border border-rule bg-paper px-7 pb-7 pt-9 text-center transition-shadow hover:shadow-[0_24px_48px_-28px_rgba(13,42,34,0.45)]">
+                {/* gold line across the top of each card */}
+                <span aria-hidden className="absolute inset-x-7 top-0 h-[2px] bg-gold" />
+                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-night text-gold">
+                  <Icon width={26} height={26} />
+                </span>
+                <h3 className="display mt-6 text-[30px] leading-tight text-ink">{t(`items.${k}.name`)}</h3>
+                <p className="mt-3 flex-1 text-[15px] leading-relaxed text-ink-soft">{t(`items.${k}.text`)}</p>
+                <p className="mt-6 border-t border-rule pt-5 text-[12px] font-bold uppercase tracking-[0.2em] text-gold-ink tabular-nums">
+                  {t(`items.${k}.lengths`)}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="mt-14 flex justify-center">
+          <a href={bookingUrl(locale)} className="btn btn-primary !min-h-[54px] !px-8">
+            {c("book")} <ArrowIcon width={18} height={18} />
           </a>
         </div>
-
-        <ol className="mt-14 border-t border-ink">
-          {keys.map((k, i) => (
-            <li key={k} className="border-b border-rule">
-              <div className="grid gap-x-8 gap-y-2 py-8 md:grid-cols-[56px_minmax(0,1fr)_minmax(0,1.1fr)_7.5rem] md:items-baseline">
-                <span className="text-[13px] font-semibold tabular-nums text-accent-ink">0{i + 1}</span>
-                <h3 className="display text-[30px] text-ink md:text-[34px]">{t(`items.${k}.name`)}</h3>
-                <p className="max-w-[460px] text-[15px] leading-relaxed text-ink-soft">{t(`items.${k}.text`)}</p>
-                <p className="whitespace-nowrap text-[14px] font-semibold tabular-nums text-ink md:text-right">
-                  {t(`items.${k}.lengths`).toLowerCase()}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );

@@ -19,8 +19,8 @@ export function NavLinks() {
               <Link
                 href={`/#${l.id}`}
                 aria-current={on ? "location" : undefined}
-                className={`group relative flex min-h-[44px] items-center text-[15px] font-medium transition-colors ${
-                  on ? "text-accent-ink" : "text-ink hover:text-accent-ink"
+                className={`group relative flex min-h-[44px] items-center text-[13px] font-semibold uppercase tracking-[0.16em] transition-colors ${
+                  on ? "text-gold" : "text-cream hover:text-gold"
                 }`}
               >
                 {t(l.key)}

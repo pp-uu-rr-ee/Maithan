@@ -68,7 +68,7 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className="flex min-h-[44px] items-center gap-2 rounded-full border border-ink px-4 text-[14px] font-semibold text-ink transition-colors hover:bg-ink hover:text-sand lg:hidden"
+        className="flex min-h-[44px] items-center gap-2 rounded-[3px] border border-gold px-4 text-[12px] font-bold uppercase tracking-[0.14em] text-cream transition-colors hover:bg-gold hover:text-night lg:hidden"
       >
         <MenuIcon width={18} height={18} />
         {t("menu")}
@@ -81,10 +81,10 @@ export function MobileMenu() {
             role="dialog"
             aria-modal="true"
             aria-label={t("menu")}
-            className="menu-in fixed inset-0 z-[60] flex flex-col bg-sand lg:hidden"
+            className="on-dark lattice menu-in fixed inset-0 z-[60] flex flex-col bg-night text-cream lg:hidden"
           >
-            <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-rule px-5 md:px-8">
-              <Link href="/" aria-label={t("home")} onClick={() => setOpen(false)} className="text-ink">
+            <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-night-line px-5 md:px-8">
+              <Link href="/" aria-label={t("home")} onClick={() => setOpen(false)} className="text-cream">
                 <Logo />
               </Link>
               <button
@@ -92,7 +92,7 @@ export function MobileMenu() {
                 type="button"
                 aria-label={t("close")}
                 onClick={close}
-                className="flex min-h-[44px] items-center gap-2 rounded-full border border-ink px-4 text-[14px] font-semibold text-ink"
+                className="flex min-h-[44px] items-center gap-2 rounded-[3px] border border-gold px-4 text-[12px] font-bold uppercase tracking-[0.14em] text-cream"
               >
                 <CloseIcon width={18} height={18} />
                 {t("close")}
@@ -105,15 +105,15 @@ export function MobileMenu() {
                   {navLinks.map((l, i) => {
                     const on = active === l.id;
                     return (
-                      <li key={l.key} className="border-b border-rule">
+                      <li key={l.key} className="border-b border-night-line">
                         <Link
                           href={`/#${l.id}`}
                           aria-current={on ? "location" : undefined}
                           onClick={() => setOpen(false)}
-                          className={`flex items-baseline gap-3 py-5 ${on ? "text-accent-ink" : "text-ink"}`}
+                          className={`flex items-baseline gap-3 py-5 ${on ? "text-gold" : "text-cream"}`}
                         >
-                          <span className="w-6 shrink-0 text-[13px] font-semibold tabular-nums text-ink-soft">0{i + 1}</span>
-                          <span className="display text-[38px] leading-none">{t(l.key)}</span>
+                          <span className="w-6 shrink-0 text-[13px] font-semibold tabular-nums text-gold">0{i + 1}</span>
+                          <span className="display text-[40px] leading-none">{t(l.key)}</span>
                         </Link>
                       </li>
                     );
